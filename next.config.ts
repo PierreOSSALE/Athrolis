@@ -21,9 +21,7 @@ const nextConfig: import("next").NextConfig = {
     formats: ["image/avif", "image/webp"],
     unoptimized: true, // Cloudinary gère f_auto / q_auto, Next.js ne re-fetche plus
   },
-  experimental: {
-    typedRoutes: true,
-  },
+  typedRoutes: true,
   compress: true,
 };
 

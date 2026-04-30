@@ -1,5 +1,23 @@
-/*style/globals.css*/
+/*app/globals.css*/
 @import "tailwindcss";
+
+html,
+body {
+  min-height: 100%;
+}
+
+#smooth-wrapper {
+  min-height: 100%;
+}
+
+.smooth-wrapper-enabled {
+  overflow: hidden;
+}
+
+#smooth-content {
+  min-height: 100vh;
+  will-change: transform;
+}
 
 @theme {
   /* ===== Fonts ===== */

@@ -1,5 +1,4 @@
 // components/features/howItWorks/StepCard.tsx
-// ✅ StepCard.tsx
 "use client";
 
 import clsx from "clsx";
@@ -20,8 +19,8 @@ export default function StepCard({
   return (
     <div
       className={clsx(
-        "flex flex-col items-center justify-center rounded-xl border border-white/20 px-6 py-16 text-center space-y-4 bg-black",
-        className
+        "flex flex-col items-center justify-center rounded-xl border border-white/20 px-6 py-16 h-full text-center space-y-4 bg-black",
+        className,
       )}
     >
       <h3 className="text-sm text-white/60 font-bold">STEP {step}</h3>

@@ -15,7 +15,7 @@ export default function ServicesCard({ title, image, href }: Props) {
   return (
     <Link
       href={href as Route}
-      className="relative group overflow-hidden rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-mint"
+      className="relative group block overflow-hidden rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-mint"
     >
       <img
         src={image}

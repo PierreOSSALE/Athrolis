@@ -16,11 +16,11 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@headlessui/react": "^2.2.7",
     "@hookform/resolvers": "^5.2.1",
     "@prisma/client": "^6.14.0",
     "@shadcn/ui": "^0.0.4",
-    "@studio-freight/lenis": "^1.0.42",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "fast-average-color": "^9.5.0",

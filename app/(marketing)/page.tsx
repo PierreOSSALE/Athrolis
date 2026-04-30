@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import HomeOnlyLoader from "@/components/core/layout/HomeOnlyLoader";
-import HeroParallax from "./Hero-parallax";
+import Hero from "./Hero";
 import CallToActionSection from "@/components/features/callAction/CallToActionSection";
 import TalkToCoachSection from "@/components/features/talkToCoach/TalkToCoachSection";
 import RootedRealLifeSection from "@/components/features/about/RootedRealLifeSection";
@@ -17,8 +17,12 @@ export default function HomePage() {
 
   return (
     <>
+      {/* Loader toujours présent jusqu'à la fin — ne conditionne plus Hero */}
       {!loaded && <HomeOnlyLoader onFinish={() => setLoaded(true)} />}
-      {loaded && <HeroParallax />}
+
+      {/* Hero TOUJOURS dans le DOM : pas de layout shift, pas de scroll parasite */}
+      <Hero ready={loaded} />
+
       <RootedRealLifeSection />
       <RightPlanSection />
       <ServicesGridSection />

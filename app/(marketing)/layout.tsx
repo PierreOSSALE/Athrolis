@@ -1,8 +1,10 @@
-import "@/styles/globals.css";
+// app/layout.tsx
+import "../globals.css";
 import Header from "@/components/core/layout/header/Header";
 import { albertSans, inter } from "@/components/core/ui/fonts";
 import Footer from "@/components/core/layout/footer/Footer";
-import LenisProvider from "@/components/core/layout/provider/LenisProvider";
+import ScrollSmootherWrapper from "@/components/core/layout/provider/ScrollSmootherWrapper";
+import AnchorSmoothScroll from "@/components/core/layout/provider/AnchorSmoothScroll";
 
 export const metadata = {
   title: "Athrolis — Elite Fitness Club",
@@ -81,7 +83,6 @@ export const metadata = {
   category: "Fitness & Health Coaching",
   generator: "Next.js 15 + Tailwind CSS",
 };
-
 export default function RootLayout({
   children,
 }: {
@@ -90,11 +91,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${albertSans.variable} ${inter.variable}`}>
       <body className="bg-deep-forest text-white font-body antialiased">
-        <LenisProvider>
-          <Header />
+        {/* Header DEHORS du smooth-wrapper — position:fixed casse avec transform */}
+        <Header />
+        <AnchorSmoothScroll />
+        <ScrollSmootherWrapper>
           <main className="overflow-x-hidden">{children}</main>
           <Footer />
-        </LenisProvider>
+        </ScrollSmootherWrapper>
       </body>
     </html>
   );

@@ -19,11 +19,10 @@
         "name": "next"
       }
     ],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "@components/*": ["src/components/*"],
-      "@src/*": ["src/*"]
+      "@components/*": ["./src/components/*"],
+      "@src/*": ["./src/*"]
     }
   },
   "include": [
@@ -33,6 +32,8 @@
     ".next/types/**/*.ts",
     "lib/placeholder-data.ts"
   ],
+  // tsconfig.json
+
   "exclude": ["node_modules"],
   "typeRoots": ["./types", "./node_modules/@types"]
 }

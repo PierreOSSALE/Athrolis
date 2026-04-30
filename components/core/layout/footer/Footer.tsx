@@ -15,7 +15,7 @@ export default function Footer() {
           </Link>
 
           <svg
-            className="h-[10px] w-20"
+            className="h-2.5 w-20"
             viewBox="0 0 100 10"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"

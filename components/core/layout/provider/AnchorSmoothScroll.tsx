@@ -1,11 +1,27 @@
 // components/core/layout/provider/AnchorSmoothScroll.tsx
-// components/core/layout/provider/AnchorSmoothScroll.tsx
 "use client";
 
 import { useEffect } from "react";
+import { ScrollSmoother } from "@/lib/gsap";
 
 export default function AnchorSmoothScroll() {
   useEffect(() => {
+    const scrollToTarget = (target: Element | number) => {
+      const smoother = ScrollSmoother.get();
+
+      if (smoother) {
+        smoother.scrollTo(target, true, "top top");
+        return;
+      }
+
+      if (typeof target === "number") {
+        window.scrollTo({ top: target, behavior: "smooth" });
+        return;
+      }
+
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const link = target.closest("a[href]") as HTMLAnchorElement | null;
@@ -17,25 +33,27 @@ export default function AnchorSmoothScroll() {
       const currentPath = window.location.pathname;
 
       if (href.startsWith("#") || href.startsWith("/#")) {
-        e.preventDefault();
         const id = href.replace("/#", "").replace("#", "");
+        if (!id) return;
+
         const el = document.getElementById(id);
         if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-          window.history.replaceState({}, "", currentPath);
+          e.preventDefault();
+          scrollToTarget(el);
+          window.history.pushState({}, "", `#${id}`);
         }
         return;
       }
 
       if (href === "/" && currentPath === "/") {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollToTarget(0);
         window.history.replaceState({}, "", "/");
       }
     };
 
-    document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    document.addEventListener("click", handleClick, true);
+    return () => document.removeEventListener("click", handleClick, true);
   }, []);
 
   return null;
